@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Recipe Book - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific CSS for the Landing Page - Contrasting UI with Transparency */
+
+        :root {
+            --background-dark: #34495e; /* Dark Blue/Gray */
+            --accent-red: #e74c3c; /* Bright Red/Coral */
+            --call-to-action: #2ecc71; /* Accent Green */
+            --text-light: #ecf0f1; /* Light Gray/Off-White */
+            --transparent-overlay: rgba(52, 73, 94, 0.95); /* Semi-transparent dark overlay */
+        }
+        
+
+        /* The entire body uses a slightly transparent dark color */
+        .landing-page-container {
+            background-image: url("https://plus.unsplash.com/premium_photo-1673108852141-e8c3c22a4a22?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+            background-size: cover;
+        }
+
+        .landing-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .landing-page h1 {
+            font-size: 5em;
+            color: var(--text-light); 
+            margin-bottom: 0.1em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+        }
+        
+        .landing-page p {
+            font-size: 1.6em;
+            color: var(--text-light);
+            margin-bottom: 2em;
+            max-width: 700px;
+            font-weight: 300;
+        }
+
+        .get-started-button {
+            padding: 18px 50px;
+            font-size: 1.6em;
+            font-weight: bold;
+            color: var(--background-dark); /* Dark text on bright button */
+            background-color: var(--call-to-action); 
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .get-started-button:hover {
+            background-color: #3fce85; /* Slightly lighter green */
+            transform: scale(1.05);
+        }
+        
+        /* Hide the fixed header on the landing page for a cleaner look */
+        .landing-page-container header {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .landing-page h1 {
+                font-size: 3.5em;
+            }
+            .landing-page p {
+                font-size: 1.2em;
+            }
+            .get-started-button {
+                font-size: 1.2em;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body class="landing-page-container">
+    
+    <main class="landing-page">
+        <h1>Welcome to The Recipe Book 🍽️</h1>
+        <p>Your one-stop source for 30 delicious, easy-to-follow recipes. From quick breakfasts to savory dinners, let's start cooking!</p>
+        
+        <a href="receipe.html" class="get-started-button">Browse Recipes</a>
+    </main>
+    
+</body>
+</html>

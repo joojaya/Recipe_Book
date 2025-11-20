@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Recipe Book - All-in-One Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Base Styles for the Recipe Page - Using a modern, clean palette */
+
+        :root {
+            --primary-color: #2c3e50; /* Dark Navy/Charcoal */
+            --secondary-color: #e74c3c; /* Bright Red/Coral */
+            --background-light: #ecf0f1; /* Light Gray/Off-White */
+            --text-dark: #34495e; /* Dark Blue/Gray */
+            --accent-green: #2ecc71;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding-top: 60px; /* Space for fixed header */
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Filtering & Controls --- */
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 5%;
+            background-color: white;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+        .filter-controls input,
+        .filter-controls select {
+            padding: 10px 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: var(--border-radius);
+            font-size: 1em;
+            min-width: 250px;
+            transition: border-color 0.3s;
+        }
+
+        .filter-controls input:focus,
+        .filter-controls select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        /* --- Recipe Grid Section --- */
+        .homepage-content {
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .homepage-content h1 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding-bottom: 50px;
+        }
+
+        .recipe-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: var(--text-dark);
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* POP-UP EFFECT */
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-8px) scale(1.02); /* Pop-up and slight scale */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info h2 {
+            margin: 0 0 5px 0;
+            font-size: 1.4em;
+            color: var(--secondary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        /* --- Recipe Detail Section --- */
+
+        .recipe-list-container {
+            padding: 20px 5%;
+        }
+
+        .recipe-detail {
+            scroll-margin-top: 80px; 
+            padding: 40px 0;
+        }
+        
+        .recipe-detail h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        
+        .recipe-hero img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        .recipe-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .ingredients-card, .method-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .ingredients-card h2, .method-card h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .method-card ol, .ingredients-card ul {
+            padding-left: 20px;
+        }
+
+        .method-card li {
+            margin-bottom: 15px;
+        }
+
+        .back-to-top {
+            display: block;
+            margin: 30px auto 0;
+            text-align: center;
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--accent-green);
+            border-radius: var(--border-radius);
+            width: fit-content;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--accent-green);
+            color: white;
+        }
+        
+        /* Utility for the horizontal rule separator */
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--secondary-color), rgba(0, 0, 0, 0));
+            margin: 40px 0;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .filter-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .filter-controls input,
+            .filter-controls select {
+                min-width: 100%;
+            }
+            .recipe-content {
+                flex-direction: column;
+            }
+            header {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <header>
+        <a href="index.html" class="logo">🍽️ The Recipe Book</a>
+        <nav>
+            <a href="#recipe-grid-section">Browse All</a>
+                    </nav>
+    </header>
+
+    <main>
+        <div class="filter-controls">
+            <input type="text" id="recipe-search" placeholder="Search by name, ingredient, or time..." onkeyup="filterRecipes()">
+            
+            <select id="category-filter" onchange="filterRecipes()">
+                <option value="all">Filter by Category</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Brunch">Brunch</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Appetizer">Appetizer</option>
+                <option value="Side">Side</option>
+                <option value="Snack">Snack</option>
+                <option value="Baking">Baking</option>
+                <option value="Grill">Grill</option>
+            </select>
+            
+            <select id="diet-filter" onchange="filterRecipes()">
+                <option value="all">Filter by Diet</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Non-Vegetarian">Non-Vegetarian</option>
+            </select>
+        </div>
+        
+        <section id="recipe-grid-section" class="homepage-content">
+            <h1>Discover 30 Delicious Recipes</h1>
+            
+            <div class="recipe-grid" id="recipe-grid-container"> 
+                
+                <a href="#chicken-curry" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="chicken, curry powder, tomato, cream, rice">
+                    <img src="https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y2xhc3NpYyUyMGNoaWNrZW4lMjBjdXJyeXxlbnwwfHwwfHx8MA%3D%3D%3D%3D" alt="Classic Chicken Curry">
+                    <div class="card-info"><h2>Classic Chicken Curry</h2><p>45 min | Dinner</p></div>
+                </a>
+
+                <a href="#pancakes" class="recipe-card" data-category="Breakfast" data-diet="Vegetarian" data-ingredients="flour, buttermilk, egg, sugar, butter">
+                    <img src="https://images.unsplash.com/photo-1627733810457-3c027bbb4dbb?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fluffy Buttermilk Pancakes">
+                    <div class="card-info"><h2>Fluffy Buttermilk Pancakes</h2><p>20 min | Breakfast</p></div>
+                </a>
+                
+                <a href="#carbonara" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="spaghetti, pancetta, eggs, cheese, pepper">
+                    <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Spaghetti Carbonara">
+                    <div class="card-info"><h2>Spaghetti Carbonara</h2><p>30 min | Dinner</p></div>
+                </a>
+
+                <a href="#hummus" class="recipe-card" data-category="Appetizer" data-diet="Vegetarian" data-ingredients="chickpeas, tahini, garlic, lemon, cumin">
+                    <img src="https://images.unsplash.com/photo-1591299177061-2151e53fcaea?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Roasted Garlic Hummus">
+                    <div class="card-info"><h2>Roasted Garlic Hummus</h2><p>15 min | Appetizer | Snack</p></div>
+                </a>
+
+                <a href="#tomato-soup" class="recipe-card" data-category="Lunch" data-diet="Vegetarian" data-ingredients="tomato, broth, cream, basil, onion">
+                    <img src="https://plus.unsplash.com/premium_photo-1722427244478-d40cfe83cc9c?q=80&w=924&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Simple Tomato Soup">
+                    <div class="card-info"><h2>Simple Tomato Soup</h2><p>25 min | Lunch</p></div>
+                </a>
+
+                <a href="#cookies" class="recipe-card" data-category="Dessert" data-diet="Vegetarian" data-ingredients="flour, butter, sugar, chocolate chips, eggs">
+                    <img src="https://plus.unsplash.com/premium_photo-1670895801840-af0398b6decf?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Chocolate Chip Cookies">
+                    <div class="card-info"><h2>Chocolate Chip Cookies</h2><p>40 min | Dessert | Baking</p></div>
+                </a>
+
+                <a href="#shrimp-scampi" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="shrimp, linguine, garlic, butter, lemon">
+                    <img src="https://media.istockphoto.com/id/587935112/photo/shrimp-scampi.webp?a=1&b=1&s=612x612&w=0&k=20&c=1xWmXLohR44p3dp-dnTtSGwNZWbYmExCBKlb12q1aLg=" alt="Shrimp Scampi with Linguine">
+                    <div class="card-info"><h2>Shrimp Scampi with Linguine</h2><p>25 min | Dinner</p></div>
+                </a>
+
+                <a href="#quinoa-bowl" class="recipe-card" data-category="Lunch" data-diet="Vegetarian" data-ingredients="quinoa, cucumber, tomato, feta, olives, lemon">
+                    <img src="https://plus.unsplash.com/premium_photo-1680086903365-7a90cadf4ef0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Mediterranean Quinoa Bowl">
+                    <div class="card-info"><h2>Mediterranean Quinoa Bowl</h2><p>20 min | Lunch</p></div>
+                </a>
+
+                <a href="#banana-muffins" class="recipe-card" data-category="Breakfast" data-diet="Vegetarian" data-ingredients="banana, flour, sugar, eggs, cinnamon">
+                    <img src="https://media.istockphoto.com/id/1198096280/photo/sweet-banana-bread-muffins-with-chocolate-chips-and-walnuts.webp?a=1&b=1&s=612x612&w=0&k=20&c=rugCxgYFCIYWg14MUOc8R2c923U-U1fPDRiEw5D0ePo=" alt="Banana Bread Muffins">
+                    <div class="card-info"><h2>Banana Bread Muffins</h2><p>50 min | Baking | Snack</p></div>
+                </a>
+
+                <a href="#caesar-salad" class="recipe-card" data-category="Side" data-diet="Vegetarian" data-ingredients="romaine, parmesan, croutons, mayonnaise, lemon">
+                    <img src="https://images.unsplash.com/photo-1564185722618-ae3ffa1ac5aa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Classic Caesar Salad">
+                    <div class="card-info"><h2>Classic Caesar Salad</h2><p>15 min | Side</p></div>
+                </a>
+
+                <a href="#chicken-skewers" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="chicken, bell pepper, onion, zucchini, oregano">
+                    <img src="https://images.unsplash.com/photo-1630287189346-7adf950fb834?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQ2fHxjaGlja2VuJTIwYW5kJTIwdmVnZ2llJTIwc2tld2Vyc3xlbnwwfHwwfHx8MA%3D%3D" alt="Chicken & Veggie Skewers">
+                    <div class="card-info"><h2>Chicken & Veggie Skewers</h2><p>30 min | Grill | Dinner</p></div>
+                </a>
+
+                <a href="#mushroom-risotto" class="recipe-card" data-category="Dinner" data-diet="Vegetarian" data-ingredients="mushroom, risotto, arborio rice, wine, parmesan">
+                    <img src="https://plus.unsplash.com/premium_photo-1694850980421-d8187d906f35?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Creamy Mushroom Risotto">
+                    <div class="card-info"><h2>Creamy Mushroom Risotto</h2><p>45 min | Dinner</p></div>
+                </a>
+
+                <a href="#pizza-dough" class="recipe-card" data-category="Baking" data-diet="Vegetarian" data-ingredients="flour, yeast, water, olive oil, salt">
+                    <img src="https://plus.unsplash.com/premium_photo-1723469495902-f20805d5aa0a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTIxfHxob21lJTIwbWFkZSUyMHBpenphJTIwZG91Z2h8ZW58MHx8MHx8fDA%3D" alt="Homemade Pizza Dough">
+                    <div class="card-info"><h2>Homemade Pizza Dough</h2><p>2 hr | Baking</p></div>
+                </a>
+
+                <a href="#bean-burger" class="recipe-card" data-category="Dinner" data-diet="Vegetarian" data-ingredients="black beans, breadcrumbs, onion, chili powder, cumin">
+                    <img src="https://images.unsplash.com/photo-1682908972598-bdb8fd7948ab?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Vegan Black Bean Burgers">
+                    <div class="card-info"><h2>Vegan Black Bean Burgers</h2><p>40 min | Dinner</p></div>
+                </a>
+
+                <a href="#omelette" class="recipe-card" data-category="Breakfast" data-diet="Vegetarian" data-ingredients="eggs, butter, chives, salt, pepper">
+                    <img src="https://images.unsplash.com/photo-1668283653825-37b80f055b05?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Classic French Omelette">
+                    <div class="card-info"><h2>Classic French Omelette</h2><p>10 min | Breakfast</p></div>
+                </a>
+
+                <a href="#thai-green-curry" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="green curry paste, coconut milk, chicken, bell pepper, fish sauce">
+                    <img src="https://media.istockphoto.com/id/619628284/photo/green-curry-with-chicken.jpg?s=612x612&w=0&k=20&c=zl5uMjeF6qKyZ-bpL-7RKw-clZ1qzgVff9iEe_G3mvw=" alt="Thai Green Curry">
+                    <div class="card-info"><h2>Thai Green Curry</h2><p>40 min | Dinner</p></div>
+                </a>
+
+                <a href="#apple-crumble" class="recipe-card" data-category="Dessert" data-diet="Vegetarian" data-ingredients="apples, flour, oats, brown sugar, cinnamon">
+                    <img src="https://images.unsplash.com/photo-1694944776166-621e32313009?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fGFwcGxlJTIwY3J1bWJsZXxlbnwwfHwwfHx8MA%3D%3D" alt="Apple Crumble">
+                    <div class="card-info"><h2>Apple Crumble</h2><p>60 min | Dessert | Baking</p></div>
+                </a>
+
+                <a href="#avocado-toast" class="recipe-card" data-category="Breakfast" data-diet="Vegetarian" data-ingredients="avocado, bread, eggs, lime, salt">
+                    <img src="https://images.unsplash.com/photo-1642689690565-bf0afb7eb41e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGF2YWNhZG8lMjB0b2FzdCUyMHdpdGglMjBlZ2dzfGVufDB8fDB8fHww" alt="Avocado Toast with Egg">
+                    <div class="card-info"><h2>Avocado Toast with Egg</h2><p>10 min | Breakfast</p></div>
+                </a>
+
+                <a href="#palak-paneer" class="recipe-card" data-category="Dinner" data-diet="Vegetarian" data-ingredients="spinach, paneer, tomato, onion, ginger, garlic, garam masala">
+                    <img src="https://media.istockphoto.com/id/1250399530/photo/vegetarian-palak-paneer.webp?a=1&b=1&s=612x612&w=0&k=20&c=2euIGtU3mYxSOh3_23NS0K0b0lh3BooXrHU1y4Q2ZIA=" alt="Palak Paneer">
+                    <div class="card-info">
+                        <h2>Palak Paneer</h2>
+                        <p>40 min | Dinner</p>
+                    </div>
+                </a>
+
+                <a href="#salmon" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="salmon, lemon, dill, garlic, olive oil">
+                    <img src="https://plus.unsplash.com/premium_photo-1726848077276-aa6e80bcb826?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE3fHxsZW1vbiUyMGhlcmIlMjB3aXRoJTIwc2FsbW9ufGVufDB8fDB8fHww" alt="Lemon Herb Salmon">
+                    <div class="card-info"><h2>Lemon Herb Salmon</h2><p>25 min | Dinner</p></div>
+                </a>
+
+                <a href="#brownies" class="recipe-card" data-category="Dessert" data-diet="Vegetarian" data-ingredients="chocolate, butter, sugar, flour, eggs">
+                    <img src="https://images.unsplash.com/photo-1688279432554-16cd6de375ac?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fudgy Chocolate Brownies">
+                    <div class="card-info"><h2>Fudgy Chocolate Brownies</h2><p>50 min | Dessert | Baking</p></div>
+                </a>
+
+                <a href="#tofu-stirfry" class="recipe-card" data-category="Dinner" data-diet="Vegetarian" data-ingredients="tofu, peanut sauce, bell pepper, soy sauce, lime">
+                    <img src="https://media.istockphoto.com/id/842711008/photo/stir-fried-tofu.jpg?s=612x612&w=0&k=20&c=gJjBWYvtvCUswwwj3fSX39x7IdyHs9QJC0K0kIZKwaU=" alt="Tofu Stir-fry with Peanut Sauce">
+                    <div class="card-info"><h2>Tofu Stir-fry with Peanut Sauce</h2><p>35 min | Dinner</p></div>
+                </a>
+
+                <a href="#guacamole" class="recipe-card" data-category="Appetizer" data-diet="Vegetarian" data-ingredients="avocado, red onion, lime, cilantro, salt">
+                    <img src="https://media.istockphoto.com/id/509686328/photo/avocado-dip.webp?a=1&b=1&s=612x612&w=0&k=20&c=MZ0uJBD4lAmnM70_SPM-qkDNuazDefVFt4qF0C7QOzc=" alt="Homemade Guacamole">
+                    <div class="card-info"><h2>Homemade Guacamole</h2><p>10 min | Appetizer | Snack</p></div>
+                </a>
+
+                <a href="#minestrone" class="recipe-card" data-category="Lunch" data-diet="Vegetarian" data-ingredients="vegetable broth, tomato, beans, pasta, carrot, celery">
+                    <img src="https://plus.unsplash.com/premium_photo-1671377377502-37bf7369f92d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWluZXN0cm9uZSUyMHNvdXB8ZW58MHx8MHx8fDA%3D" alt="Minestrone Soup">
+                    <div class="card-info"><h2>Minestrone Soup</h2><p>45 min | Lunch</p></div>
+                </a>
+
+                <a href="#grilled-cheese" class="recipe-card" data-category="Lunch" data-diet="Vegetarian" data-ingredients="bread, cheese, tomato, butter">
+                    <img src="https://media.istockphoto.com/id/1006594092/photo/toast-with-tomato-and-mozzarella-toasted-bread.webp?a=1&b=1&s=612x612&w=0&k=20&c=b97-mVD7cE037TS16i-6fzVkZUxJxE2M0M9JUZ0Mtpk=" alt="Grilled Cheese & Tomato">
+                    <div class="card-info"><h2>Grilled Cheese & Tomato</h2><p>15 min | Lunch | Snack</p></div>
+                </a>
+
+                <a href="#focaccia" class="recipe-card" data-category="Baking" data-diet="Vegetarian" data-ingredients="flour, yeast, olive oil, garlic, rosemary">
+                    <img src="https://media.istockphoto.com/id/1253615975/photo/fresh-homemade-focaccia-with-salt-and-rosemary.jpg?s=612x612&w=0&k=20&c=4cpJytW8YuRe9oeRi6hKOemduxrAC18sn7uYTDaklPg=" alt="Garlic Herb Focaccia">
+                    <div class="card-info"><h2>Garlic Herb Focaccia</h2><p>2 hr | Baking | Side</p></div>
+                </a>
+
+                <a href="#benedict" class="recipe-card" data-category="Brunch" data-diet="Non-Vegetarian" data-ingredients="eggs, hollandaise, ham, english muffin, butter, lemon">
+                    <img src="https://plus.unsplash.com/premium_photo-1663854478771-03d8106b88a3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cG9hY2hlZCUyMGVnZyUyMGJlbmVkZWN0fGVufDB8fDB8fHww" alt="Poached Egg Benedict">
+                    <div class="card-info"><h2>Poached Egg Benedict</h2><p>30 min | Brunch</p></div>
+                </a>
+                
+                <a href="#asparagus" class="recipe-card" data-category="Side" data-diet="Vegetarian" data-ingredients="asparagus, olive oil, lemon, garlic">
+                    <img src="https://media.istockphoto.com/id/1253615975/photo/fresh-homemade-focaccia-with-salt-and-rosemary.jpg?s=612x612&w=0&k=20&c=4cpJytW8YuRe9oeRi6hKOemduxrAC18sn7uYTDaklPg=" alt="Oven-Roasted Asparagus">
+                    <div class="card-info"><h2>Oven-Roasted Asparagus</h2><p>18 min | Side</p></div>
+                </a>
+                
+                <a href="#cheesecake" class="recipe-card" data-category="Dessert" data-diet="Vegetarian" data-ingredients="cream cheese, graham cracker, sugar, vanilla">
+                    <img src="https://media.istockphoto.com/id/947324046/photo/homemade-classical-new-york-cheesecake-and-coffee-on-wooden-table.webp?a=1&b=1&s=612x612&w=0&k=20&c=wcKzmFr00_KlHdg92_snZg6Rcx4dOKiiPIS4HXQ4JlQ=" alt="Classic Cheesecake">
+                    <div class="card-info"><h2>Classic Cheesecake</h2><p>2 hr 30 min | Dessert | Baking</p></div>
+                </a>
+                
+                <a href="#smoothie" class="recipe-card" data-category="Breakfast" data-diet="Vegetarian" data-ingredients="banana, spinach, milk, protein powder, berries">
+                    <img src="https://images.unsplash.com/photo-1722663160036-b584469b3577?q=80&w=726&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Green Protein Smoothie">
+                    <div class="card-info"><h2>Green Protein Smoothie</h2><p>5 min | Breakfast | Snack</p></div>
+                </a>
+
+                <a href="#chicken-salna" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="chicken, coconut, tomato, onion, ginger, garlic, fennel, cumin">
+                    <img src="https://media.istockphoto.com/id/2160217259/photo/td-parota-app.jpg?s=612x612&w=0&k=20&c=9aB_6nYSkfLY_G-qytlVWgbLM2zE9FlolaENr7Nhqeo=" alt="A bowl of Chicken Salna (thin gravy) with Parotta.">
+                    <div class="card-info"><h2>Parotta with Chicken Salna</h2><p>55 min | Dinner</p></div>
+                </a>
+
+                <a href="#chicken-biriyani" class="recipe-card" data-category="Dinner" data-diet="Non-Vegetarian" data-ingredients="chicken, rice, yogurt, garam masala, onion, tomato, mint, coriander">
+                    <img src="https://media.istockphoto.com/id/1305451864/photo/biryani.webp?a=1&b=1&s=612x612&w=0&k=20&c=g7HgBCyysc-9lryBAFQIXO4-xEvAw9BRe0a_WideQsc=" alt="A pot of aromatic Chicken Biryani.">
+                    <div class="card-info"><h2>Chicken Biriyani (Aromatic)</h2><p>1 hr 15 min | Dinner</p></div>
+                </a>
+            </div>
+            
+        </section>
+
+        <hr>
+
+        <section class="recipe-list-container">
+            <div id="chicken-curry" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+                <h1>Classic Chicken Curry (45 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y2xhc3NpYyUyMGNoaWNrZW4lMjBjdXJyeXxlbnwwfHwwfHx8MA%3D%3D%3D%3D" alt="A bowl of rich, spiced chicken curry served with rice."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1.5 lbs boneless, skinless **chicken** thighs, cut into 1-inch pieces</li>
+                            <li>2 tbsp olive oil or ghee</li>
+                            <li>1 large onion, chopped</li>
+                            <li>3 cloves garlic, minced</li>
+                            <li>1 tbsp ginger, grated</li>
+                            <li>1 tbsp **curry powder**</li>
+                            <li>1 tsp turmeric powder</li>
+                            <li>1 can (14.5 oz) diced **tomatoes**, undrained</li>
+                            <li>1 cup chicken broth</li>
+                            <li>1/2 cup heavy **cream** or coconut milk</li>
+                            <li>Salt and black pepper to taste</li>
+                            <li>Fresh cilantro for garnish</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Brown the Chicken:** Heat oil/ghee in a large pot. Season chicken and brown in batches. Remove.</li>
+                            <li>**Sauté Aromatics:** Reduce heat. Add onion; cook until softened. Add garlic and ginger; cook for 1 minute.</li>
+                            <li>**Bloom Spices:** Stir in the curry powder and turmeric. Cook for 1 minute.</li>
+                            <li>**Simmer:** Stir in the diced tomatoes (with juice) and chicken broth. Bring to a simmer.</li>
+                            <li>**Combine:** Return the chicken to the pot. Cover and simmer for 15-20 minutes.</li>
+                            <li>**Finish:** Stir in the heavy cream or coconut milk. Heat through for 2 minutes. Serve over **rice**.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+            
+            <hr>
+            
+            <div id="pancakes" class="recipe-detail" data-category="Breakfast" data-diet="Vegetarian">
+                <h1>Fluffy Buttermilk Pancakes (20 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1627733810457-3c027bbb4dbb?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A stack of fluffy pancakes topped with butter and syrup."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 1/2 cups all-purpose **flour**</li>
+                            <li>2 tbsp **sugar**, 2 tsp baking powder, 1 tsp baking soda, 1/2 tsp salt</li>
+                            <li>1 1/4 cups **buttermilk** (or milk + 1 tsp vinegar)</li>
+                            <li>1 large **egg**</li>
+                            <li>3 tbsp melted **butter**</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Combine Dry Ingredients:** Whisk together the flour, sugar, baking powder, baking soda, and salt.</li>
+                            <li>**Combine Wet Ingredients:** Whisk together the buttermilk, egg, and melted butter.</li>
+                            <li>**Mix Batters:** Pour wet into dry and mix until *just* combined (lumps are fine).</li>
+                            <li>**Cook:** Heat a lightly oiled griddle over medium heat. Pour 1/4 cup of batter per pancake.</li>
+                            <li>**Flip:** Cook for 2-3 minutes per side, or until bubbles appear.</li>
+                            <li>**Serve:** Serve immediately with butter and syrup.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+            
+            <div id="carbonara" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+                <h1>Spaghetti Carbonara (30 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A plate of creamy spaghetti carbonara with pepper and cheese."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 lb **spaghetti**</li>
+                            <li>4 oz guanciale or **pancetta**, diced</li>
+                            <li>2 whole **eggs** and 2 extra egg yolks</li>
+                            <li>1/2 cup grated Pecorino Romano **cheese**</li>
+                            <li>1/4 cup grated Parmesan cheese</li>
+                            <li>Lots of freshly ground black **pepper**</li>
+                            <li>Salt for pasta water</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Cook Meat:** Cook guanciale in a large skillet until crisp. Remove the meat, keeping the fat. Turn off heat.</li>
+                            <li>**Cook Pasta:** Cook spaghetti until al dente. Reserve 1 cup of pasta water.</li>
+                            <li>**Prepare Egg Mixture:** Whisk eggs, yolks, cheeses, and pepper in a bowl.</li>
+                            <li>**Emulsify:** Drain pasta, add immediately to warm skillet with fat. Toss quickly. Pour egg mixture over pasta, stirring vigorously off heat. Add reserved pasta water until creamy sauce forms.</li>
+                            <li>**Serve:** Stir in crispy guanciale and serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="hummus" class="recipe-detail" data-category="Appetizer" data-diet="Vegetarian">
+                <h1>Roasted Garlic Hummus (15 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1591299177061-2151e53fcaea?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A bowl of creamy hummus topped with paprika and olive oil."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 can (15 oz) **chickpeas**, drained and rinsed</li>
+                            <li>1/4 cup **tahini**</li>
+                            <li>2 cloves roasted **garlic** (or 1 raw clove)</li>
+                            <li>1/4 cup fresh **lemon** juice</li>
+                            <li>2-4 tbsp cold water or aquafaba</li>
+                            <li>2 tbsp olive oil, plus more for serving</li>
+                            <li>1/2 tsp ground **cumin**</li>
+                            <li>Salt to taste</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Blend:** Combine chickpeas, tahini, garlic, lemon juice, 2 tbsp water, olive oil, cumin, and salt in a food processor.</li>
+                            <li>**Process:** Blend until creamy, scraping down the sides.</li>
+                            <li>**Adjust:** If the hummus is too thick, add cold water (or reserved chickpea liquid, aquafaba) one tablespoon at a time until desired smoothness is reached.</li>
+                            <li>**Serve:** Scoop into a bowl, drizzle with olive oil, and sprinkle with paprika or sumac.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="tomato-soup" class="recipe-detail" data-category="Lunch" data-diet="Vegetarian">
+                <h1>Simple Tomato Soup (25 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1722427244478-d40cfe83cc9c?q=80&w=924&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A bowl of creamy tomato soup with a sprig of basil."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 tbsp olive oil</li>
+                            <li>1 medium **onion**, chopped</li>
+                            <li>2 cloves garlic, minced</li>
+                            <li>1 can (28 oz) crushed **tomatoes**</li>
+                            <li>2 cups vegetable or chicken **broth**</li>
+                            <li>1/2 cup heavy **cream** (optional)</li>
+                            <li>1 tsp sugar (to cut acidity)</li>
+                            <li>Salt, pepper, and fresh **basil** for garnish</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Sauté:** Heat oil in a pot. Add onion and cook until soft (about 5 minutes). Add garlic and cook for 1 minute.</li>
+                            <li>**Simmer:** Stir in crushed tomatoes, broth, and sugar. Bring to a simmer, then reduce heat and cook for 15 minutes.</li>
+                            <li>**Blend:** Use an immersion blender (or carefully transfer to a regular blender) to blend the soup until smooth.</li>
+                            <li>**Finish:** Stir in the cream (if using). Heat through, adjust salt and pepper, and serve hot with basil and a grilled cheese sandwich.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="cookies" class="recipe-detail" data-category="Dessert" data-diet="Vegetarian">
+                <h1>Chocolate Chip Cookies (40 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1670895801840-af0398b6decf?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Freshly baked chocolate chip cookies on a wire rack."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 cup (2 sticks) unsalted **butter**, softened</li>
+                            <li>3/4 cup granulated **sugar**, 3/4 cup packed brown sugar</li>
+                            <li>2 large **eggs**</li>
+                            <li>1 tsp vanilla extract</li>
+                            <li>2 1/4 cups all-purpose **flour**</li>
+                            <li>1 tsp baking soda, 1/2 tsp salt</li>
+                            <li>2 cups semi-sweet **chocolate chips**</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat & Prep:** Preheat oven to $375^{\circ} \text{F}$.</li>
+                            <li>**Cream:** Beat butter, granulated sugar, and brown sugar until light and fluffy. Beat in eggs one at a time, then the vanilla.</li>
+                            <li>**Dry Ingredients:** Whisk flour, baking soda, and salt. Gradually add to the wet mixture. Stir in chocolate chips.</li>
+                            <li>**Bake:** Drop rounded tablespoons of dough onto baking sheets.</li>
+                            <li>**Bake:** Bake for 9-11 minutes, or until golden brown. Cool on wire racks.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="shrimp-scampi" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+                <h1>Shrimp Scampi with Linguine (25 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/587935112/photo/shrimp-scampi.webp?a=1&b=1&s=612x612&w=0&k=20&c=1xWmXLohR44p3dp-dnTtSGwNZWbYmExCBKlb12q1aLg=" alt="Linguine pasta tossed with shrimp and a lemon garlic sauce."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 lb **linguine** pasta</li>
+                            <li>1 lb large **shrimp**, peeled and deveined</li>
+                            <li>4 tbsp **butter**, 2 tbsp olive oil</li>
+                            <li>4 cloves **garlic**, minced</li>
+                            <li>1/2 cup dry white wine or chicken broth</li>
+                            <li>1/4 cup fresh **lemon** juice</li>
+                            <li>1/4 cup fresh parsley, chopped</li>
+                            <li>Red pepper flakes (optional)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Cook Pasta:** Cook linguine until al dente. Reserve 1/2 cup pasta water.</li>
+                            <li>**Sauté:** Melt butter and oil in a large skillet. Add garlic and red pepper flakes; cook for 1 minute. Add shrimp; cook until pink (about 2-3 minutes per side). Remove shrimp.</li>
+                            <li>**Sauce:** Add wine/broth and lemon juice to the skillet, scraping up browned bits. Simmer for 2 minutes.</li>
+                            <li>**Combine:** Add drained pasta to the sauce, along with reserved pasta water as needed to create a light sauce. Return shrimp to the pan and toss with parsley. Serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="quinoa-bowl" class="recipe-detail" data-category="Lunch" data-diet="Vegetarian">
+                <h1>Mediterranean Quinoa Bowl (20 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1680086903365-7a90cadf4ef0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A healthy bowl filled with quinoa, vegetables, and feta cheese."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 cup cooked **quinoa**</li>
+                            <li>1/2 cup chopped **cucumber**</li>
+                            <li>1/2 cup chopped **tomatoes**</li>
+                            <li>1/4 cup crumbled **feta cheese**</li>
+                            <li>1/4 cup sliced Kalamata **olives**</li>
+                            <li>2 tbsp fresh parsley, chopped</li>
+                            <li>**Dressing:** 2 tbsp olive oil, 1 tbsp **lemon** juice, 1/2 tsp dried oregano, salt/pepper.</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Prep Base:** Cook quinoa according to package directions. Let cool slightly.</li>
+                            <li>**Chop Veggies:** Chop cucumber, tomatoes, and parsley.</li>
+                            <li>**Make Dressing:** Whisk together olive oil, lemon juice, oregano, salt, and pepper in a small bowl.</li>
+                            <li>**Assemble:** In a large bowl, combine the cooked quinoa, cucumber, tomatoes, olives, feta, and parsley.</li>
+                            <li>**Dress & Serve:** Pour dressing over the ingredients and toss gently to combine. Serve immediately or chilled.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="banana-muffins" class="recipe-detail" data-category="Baking" data-diet="Vegetarian">
+                <h1>Banana Bread Muffins (50 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/1198096280/photo/sweet-banana-bread-muffins-with-chocolate-chips-and-walnuts.webp?a=1&b=1&s=612x612&w=0&k=20&c=rugCxgYFCIYWg14MUOc8R2c923U-U1fPDRiEw5D0ePo=" alt="Moist banana bread muffins with a crumble topping."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 1/2 cups all-purpose **flour**</li>
+                            <li>1 tsp baking soda, 1/2 tsp **cinnamon**, 1/4 tsp salt</li>
+                            <li>1/2 cup (1 stick) melted **butter**</li>
+                            <li>1/2 cup granulated **sugar**, 1/4 cup brown sugar</li>
+                            <li>2 large **eggs**</li>
+                            <li>3 ripe **bananas**, mashed</li>
+                            <li>1 tsp vanilla extract</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat:** Preheat oven to $350^{\circ} \text{F}$. Line a muffin tin.</li>
+                            <li>**Mix Wet:** In a large bowl, whisk melted butter, sugars, and eggs. Stir in mashed bananas and vanilla.</li>
+                            <li>**Mix Dry:** In a separate bowl, whisk flour, baking soda, cinnamon, and salt.</li>
+                            <li>**Combine:** Fold the dry ingredients into the wet mixture until just combined. Do not overmix.</li>
+                            <li>**Bake:** Fill muffin cups 2/3 full. Bake for 20-25 minutes, or until a toothpick comes out clean. Cool on a wire rack.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="caesar-salad" class="recipe-detail" data-category="Side" data-diet="Vegetarian">
+                <h1>Classic Caesar Salad (15 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1564185722618-ae3ffa1ac5aa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A bowl of crisp romaine lettuce with croutons and Caesar dressing."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 large head **romaine** lettuce, chopped</li>
+                            <li>1 cup **croutons**</li>
+                            <li>1/2 cup grated **Parmesan cheese**</li>
+                            <li>**Dressing:** 1/2 cup **mayonnaise**, 2 tbsp **lemon** juice, 1 tbsp Dijon mustard, 1 tsp Worcestershire sauce, 1 clove garlic minced, salt/pepper.</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Make Dressing:** In a small bowl, whisk together all dressing ingredients until smooth. (For authentic dressing, substitute mayonnaise with egg yolk and olive oil).</li>
+                            <li>**Toss:** In a large bowl, combine the chopped romaine and half of the Parmesan cheese.</li>
+                            <li>**Dress:** Pour the dressing over the lettuce and toss gently to coat.</li>
+                            <li>**Serve:** Transfer to bowls and top with remaining Parmesan cheese and croutons.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="chicken-skewers" class="recipe-detail" data-category="Grill" data-diet="Non-Vegetarian">
+                <h1>Chicken & Veggie Skewers (30 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1630287189346-7adf950fb834?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTQ2fHxjaGlja2VuJTIwYW5kJTIwdmVnZ2llJTIwc2tld2Vyc3xlbnwwfHwwfHx8MA%3D%3D" alt="Grilled chicken and vegetable skewers on a platter."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1.5 lbs **chicken** breast, cut into 1-inch cubes</li>
+                            <li>1 large **bell pepper** (various colors), cut into 1-inch pieces</li>
+                            <li>1 red **onion**, cut into 1-inch pieces</li>
+                            <li>1 cup **zucchini**, sliced</li>
+                            <li>**Marinade:** 1/4 cup olive oil, 2 tbsp **lemon** juice, 1 tsp dried **oregano**, 1 tsp paprika, salt/pepper.</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Marinate:** Whisk together marinade ingredients. Place chicken in a bag with half the marinade for 15 minutes.</li>
+                            <li>**Assemble:** Thread the chicken, bell peppers, onion, and zucchini onto skewers, alternating between meat and vegetables.</li>
+                            <li>**Grill:** Preheat grill to medium-high heat.</li>
+                            <li>**Cook:** Brush the skewers with the remaining marinade. Grill for 10-15 minutes, turning occasionally, until the chicken is cooked through and the vegetables are tender-crisp.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="mushroom-risotto" class="recipe-detail" data-category="Dinner" data-diet="Vegetarian">
+                <h1>Creamy Mushroom Risotto (45 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1694850980421-d8187d906f35?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A bowl of creamy, rich mushroom risotto topped with Parmesan."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>6 cups hot vegetable or chicken broth</li>
+                            <li>2 tbsp olive oil, 2 tbsp **butter**</li>
+                            <li>1 small onion, finely chopped</li>
+                            <li>8 oz mixed **mushrooms**, sliced</li>
+                            <li>1 1/2 cups **Arborio rice**</li>
+                            <li>1/2 cup dry white **wine**</li>
+                            <li>1/2 cup grated **Parmesan cheese**</li>
+                            <li>Salt and pepper</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Sauté Mushrooms:** Heat oil and butter. Add mushrooms and sauté until browned. Remove mushrooms and set aside.</li>
+                            <li>**Toast Rice:** Add onion to the pan; cook until soft. Add rice and stir for 1 minute until edges look translucent.</li>
+                            <li>**Deglaze:** Add white wine and stir until absorbed.</li>
+                            <li>**Simmer:** Add broth 1 ladle at a time, stirring constantly and waiting for each ladle to be absorbed before adding the next. This takes about 25-30 minutes.</li>
+                            <li>**Finish:** Stir in the cooked mushrooms, Parmesan cheese, and 1 final pat of butter. Season and serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="pizza-dough" class="recipe-detail" data-category="Baking" data-diet="Vegetarian">
+                <h1>Homemade Pizza Dough (2 Hours)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1723469495902-f20805d5aa0a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTIxfHxob21lJTIwbWFkZSUyMHBpenphJTIwZG91Z2h8ZW58MHx8MHx8fDA%3D" alt="Freshly kneaded pizza dough on a floured surface."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 cup warm water ($105^{\circ} \text{F}$ to $115^{\circ} \text{F}$)</li>
+                            <li>1 packet (2 1/4 tsp) active dry **yeast**</li>
+                            <li>1 tsp **sugar**</li>
+                            <li>2 1/2 cups all-purpose **flour**, plus more for dusting</li>
+                            <li>2 tbsp **olive oil**</li>
+                            <li>1 tsp **salt**</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Activate Yeast:** In a large bowl, combine warm water, sugar, and yeast. Let stand for 5-10 minutes until foamy.</li>
+                            <li>**Mix Dough:** Stir in olive oil and salt. Gradually add the flour, mixing until a sticky ball forms.</li>
+                            <li>**Knead:** Turn onto a lightly floured surface and knead for 5-7 minutes until the dough is smooth and elastic.</li>
+                            <li>**Rise:** Place dough in an oiled bowl, turning to coat. Cover and let rise in a warm place for 60-90 minutes, or until doubled in size.</li>
+                            <li>**Shape:** Punch down the dough and let rest for 10 minutes before shaping into a pizza crust.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="bean-burger" class="recipe-detail" data-category="Dinner" data-diet="Vegetarian">
+                <h1>Vegan Black Bean Burgers (40 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1682908972598-bdb8fd7948ab?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A black bean burger patty on a toasted bun with lettuce and tomato."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 can (15 oz) **black beans**, drained and rinsed</li>
+                            <li>1/2 cup **breadcrumbs**</li>
+                            <li>1/4 cup finely chopped **onion**</li>
+                            <li>1 clove **garlic**, minced</li>
+                            <li>1 tbsp **chili powder**, 1/2 tsp **cumin**</li>
+                            <li>1 tbsp ketchup or BBQ sauce</li>
+                            <li>Salt and pepper</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Mash:** In a large bowl, mash the black beans until chunky (not smooth).</li>
+                            <li>**Sauté:** Sauté onion and garlic in a pan until soft.</li>
+                            <li>**Mix:** Stir in the breadcrumbs, sautéed onion/garlic, spices, ketchup, salt, and pepper into the mashed beans. Mix well.</li>
+                            <li>**Form:** Form the mixture into four equally sized patties.</li>
+                            <li>**Cook:** Bake at $375^{\circ} \text{F}$ for 10 minutes per side, or pan-fry in a lightly oiled pan for 4-5 minutes per side until heated through and lightly crisp. Serve on buns.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="omelette" class="recipe-detail" data-category="Breakfast" data-diet="Vegetarian">
+                <h1>Classic French Omelette (10 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1668283653825-37b80f055b05?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A perfectly rolled, pale yellow French omelette."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>3 large **eggs**</li>
+                            <li>1 tbsp **butter**, chilled and cut into cubes</li>
+                            <li>1 tbsp **chives**, finely chopped (optional)</li>
+                            <li>Salt and freshly ground black pepper</li>
+                            <li>Small amount of cream or water (optional)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Whisk:** Whisk eggs with a fork until just combined, frothy, and slightly pale. Season with salt and pepper.</li>
+                            <li>**Melt Butter:** Melt butter in a non-stick skillet over medium-high heat until foamy.</li>
+                            <li>**Cook:** Pour eggs into the pan. Use the back of a fork to quickly draw the egg mixture from the edge to the center, tilting the pan so uncooked egg runs underneath. Repeat until mostly set.</li>
+                            <li>**Roll:** Reduce heat to low. Scatter chives (or other filling) on top. Gently roll the omelette onto itself, using the pan edge.</li>
+                            <li>**Serve:** Slide onto a plate, seam-side down. Serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="thai-green-curry" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+                <h1>Thai Green Curry (40 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/619628284/photo/green-curry-with-chicken.jpg?s=612x612&w=0&k=20&c=zl5uMjeF6qKyZ-bpL-7RKw-clZ1qzgVff9iEe_G3mvw=" alt="A bowl of vibrant green Thai curry with chicken and basil."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 tbsp coconut oil</li>
+                            <li>4 oz Thai **green curry paste**</li>
+                            <li>1 can (13.5 oz) full-fat **coconut milk**</li>
+                            <li>1 lb **chicken** or tofu, sliced</li>
+                            <li>1 red **bell pepper**, sliced</li>
+                            <li>1 cup bamboo shoots or snap peas</li>
+                            <li>1 tbsp **fish sauce** (or soy sauce for vegan)</li>
+                            <li>1 tsp brown sugar, fresh **basil** leaves</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Fry Paste:** Heat coconut oil. Add curry paste and fry for 1-2 minutes until fragrant.</li>
+                            <li>**Simmer:** Stir in coconut milk. Bring to a simmer.</li>
+                            <li>**Add Protein:** Add chicken/tofu and simmer until almost cooked (about 10 minutes).</li>
+                            <li>**Add Veggies:** Add bell pepper and bamboo shoots/snap peas. Simmer until vegetables are tender-crisp.</li>
+                            <li>**Season:** Stir in fish sauce and brown sugar. Top with fresh basil and serve with jasmine rice.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="apple-crumble" class="recipe-detail" data-category="Dessert" data-diet="Vegetarian">
+                <h1>Apple Crumble (60 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1694944776166-621e32313009?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fGFwcGxlJTIwY3J1bWJsZXxlbnwwfHwwfHx8MA%3D%3D" alt="A warm dish of apple crumble topped with brown sugar oat topping."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>**Filling:** 5 large **apples** (e.g., Granny Smith), peeled and sliced, 1/4 cup sugar, 1 tbsp lemon juice, 1 tsp **cinnamon**.</li>
+                            <li>**Topping:** 1 cup all-purpose **flour**, 1/2 cup rolled **oats**, 1/2 cup packed brown **sugar**, 1/2 cup (1 stick) cold **butter**, cubed.</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat:** Preheat oven to $375^{\circ} \text{F}$.</li>
+                            <li>**Make Filling:** Toss sliced apples with sugar, lemon juice, and cinnamon. Place in a baking dish.</li>
+                            <li>**Make Topping:** In a bowl, combine flour, oats, and brown sugar. Cut in the cold butter using a pastry cutter or your fingers until crumbly.</li>
+                            <li>**Bake:** Sprinkle the topping evenly over the apple mixture.</li>
+                            <li>**Bake:** Bake for 35-45 minutes, or until the topping is golden brown and the apples are tender. Serve warm with ice cream.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="avocado-toast" class="recipe-detail" data-category="Breakfast" data-diet="Vegetarian">
+                <h1>Avocado Toast with Egg (10 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1642689690565-bf0afb7eb41e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGF2YWNhZG8lMjB0b2FzdCUyMHdpdGglMjBlZ2dzfGVufDB8fDB8fHww" alt="Slices of toast topped with mashed avocado and a fried egg."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 slices bread, **toasted**</li>
+                            <li>1 ripe **avocado**</li>
+                            <li>1-2 **eggs** (fried, poached, or scrambled)</li>
+                            <li>1 tbsp **lime** or lemon juice</li>
+                            <li>Salt, red pepper flakes (optional)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Toast:** Toast your bread slices to your desired crunchiness.</li>
+                            <li>**Mash Avocado:** Mash the avocado in a small bowl with lime juice, salt, and pepper flakes.</li>
+                            <li>**Cook Egg:** Prepare your egg (fried is quickest).</li>
+                            <li>**Assemble:** Spread the mashed avocado evenly over the two slices of toast.</li>
+                            <li>**Serve:** Top each slice with an egg. Garnish with a sprinkle of extra salt or pepper flakes.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="palak-paneer" class="recipe-detail" data-category="Dinner" data-diet="Vegetarian">
+                <h1>Palak Paneer (Spinach & Paneer Curry) (40 Minutes)</h1>
+                <div class="recipe-hero">
+                    <img src="https://media.istockphoto.com/id/1250399530/photo/vegetarian-palak-paneer.webp?a=1&b=1&s=612x612&w=0&k=20&c=2euIGtU3mYxSOh3_23NS0K0b0lh3BooXrHU1y4Q2ZIA=" alt="Palak Paneer, a vibrant green spinach curry with cubes of paneer.">
+                </div>
+
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>200g **Paneer** (Indian cottage cheese), cut into cubes</li>
+                            <li>500g Fresh **Spinach** (Palak)</li>
+                            <li>1 large Onion, finely chopped</li>
+                            <li>2 medium **Tomatoes**, pureed</li>
+                            
+                            <li>1 tbsp **Ginger-Garlic paste**</li>
+                            <li>2 Green Chillies, slit (adjust to taste)</li>
+
+                            <li>1/2 tsp Turmeric Powder (Haldi)</li>
+                            <li>1 tsp **Coriander Powder** (Dhania)</li>
+                            <li>1/2 tsp **Garam Masala**</li>
+                            <li>1/2 tsp Cumin seeds (Jeera)</li>
+                            <li>Salt to taste</li>
+                            
+                            <li>2 tbsp Cooking oil or Ghee</li>
+                            <li>2 tbsp Fresh Cream (optional, for garnish/richness)</li>
+                        </ul>
+                    </div>
+
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Prepare Spinach:** Blanch the spinach in boiling water for 2 minutes, then immediately plunge into ice-cold water (this preserves the green color). Drain, squeeze out excess water, and blend into a smooth puree.</li>
+                            <li>**Prepare Paneer (Optional):** Lightly pan-fry the paneer cubes in 1 tbsp of oil or ghee until golden brown. Set aside.</li>
+                            <li>**Sauté Aromatics:** Heat the remaining 1 tbsp oil/ghee in a pan. Add cumin seeds; once they splutter, add the chopped onion and sauté until golden brown.</li>
+                            <li>**Build the Base:** Add ginger-garlic paste and green chillies. Sauté for one minute. Add the tomato puree and cook until the oil separates from the mixture.</li>
+                            <li>**Add Spices:** Add turmeric powder, coriander powder, garam masala, and salt. Mix well and cook for 2 minutes.</li>
+                            <li>**Combine:** Pour the spinach puree into the spiced base. Mix well and cook for 5 minutes, allowing the curry to heat through. If the curry is too thick, add a little water.</li>
+                            <li>**Finish:** Add the fried paneer cubes (or plain paneer cubes). Simmer for 2 minutes. Stir in the fresh cream (if using) and remove from heat.</li>
+                            <li>**Serve:** Garnish with a swirl of fresh cream or a sprinkle of chopped coriander. Serve hot with Naan, Paratha, or Jeera Rice.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="salmon" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+                <h1>Lemon Herb Salmon (25 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1726848077276-aa6e80bcb826?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE3fHxsZW1vbiUyMGhlcmIlMjB3aXRoJTIwc2FsbW9ufGVufDB8fDB8fHww" alt="Baked salmon fillets with lemon slices and fresh herbs."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 **salmon** fillets (about 6 oz each)</li>
+                            <li>1 tbsp olive oil</li>
+                            <li>1/2 **lemon**, sliced</li>
+                            <li>1 tbsp fresh **dill**, chopped</li>
+                            <li>1 clove **garlic**, minced</li>
+                            <li>Salt and pepper</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat:** Preheat oven to $400^{\circ} \text{F}$. Line a baking sheet with parchment paper.</li>
+                            <li>**Prep Fish:** Rub salmon fillets with olive oil. Season generously with salt, pepper, dill, and garlic.</li>
+                            <li>**Bake:** Top each fillet with a few thin lemon slices.</li>
+                            <li>**Cook:** Bake for 12-15 minutes, or until the salmon is flaky and cooked through (internal temperature $145^{\circ} \text{F}$). Serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="brownies" class="recipe-detail" data-category="Dessert" data-diet="Vegetarian">
+                <h1>Fudgy Chocolate Brownies (50 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1688279432554-16cd6de375ac?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A pan of rich, fudgy chocolate brownies cut into squares."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1/2 cup (1 stick) unsalted **butter**</li>
+                            <li>4 oz unsweetened **chocolate**, chopped</li>
+                            <li>1 1/4 cups **sugar**</li>
+                            <li>2 large **eggs**, 1 tsp vanilla extract</li>
+                            <li>3/4 cup all-purpose **flour**</li>
+                            <li>1/4 tsp salt</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat:** Preheat oven to $350^{\circ} \text{F}$. Line an $8 \times 8$ pan with foil or parchment paper.</li>
+                            <li>**Melt:** Melt butter and chocolate together in a saucepan over low heat, stirring until smooth. Remove from heat.</li>
+                            <li>**Mix:** Stir in the sugar, then beat in the eggs one at a time, followed by the vanilla.</li>
+                            <li>**Dry:** Gently fold in the flour and salt until just combined. Do not overmix.</li>
+                            <li>**Bake:** Pour batter into the prepared pan. Bake for 25-30 minutes. Let cool completely before cutting into squares for fudgy texture.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="tofu-stirfry" class="recipe-detail" data-category="Dinner" data-diet="Vegetarian">
+                <h1>Tofu Stir-fry with Peanut Sauce (35 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/842711008/photo/stir-fried-tofu.jpg?s=612x612&w=0&k=20&c=gJjBWYvtvCUswwwj3fSX39x7IdyHs9QJC0K0kIZKwaU=" alt="A colorful vegetable and tofu stir-fry coated in peanut sauce."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 block (14 oz) extra-firm **tofu**, pressed and cubed</li>
+                            <li>1 tbsp sesame oil</li>
+                            <li>2 cups mixed **veggies** (e.g., carrots, bell peppers, snow peas)</li>
+                            <li>**Peanut Sauce:** 1/4 cup **peanut butter**, 2 tbsp **soy sauce**, 1 tbsp **lime** juice, 1 tbsp maple syrup, 2 tbsp hot water.</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Cook Tofu:** Heat sesame oil in a wok or large skillet. Cook tofu until golden brown and crispy. Remove.</li>
+                            <li>**Sauté Veggies:** Add vegetables to the wok and stir-fry until tender-crisp (about 5 minutes).</li>
+                            <li>**Make Sauce:** Whisk together all peanut sauce ingredients until smooth.</li>
+                            <li>**Combine:** Return the tofu to the wok. Pour the peanut sauce over the tofu and vegetables. Toss to coat and heat through for 1-2 minutes. Serve immediately over rice or noodles.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="guacamole" class="recipe-detail" data-category="Appetizer" data-diet="Vegetarian">
+                <h1>Homemade Guacamole (10 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/509686328/photo/avocado-dip.webp?a=1&b=1&s=612x612&w=0&k=20&c=MZ0uJBD4lAmnM70_SPM-qkDNuazDefVFt4qF0C7QOzc=" alt="A bowl of fresh guacamole served with tortilla chips."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>3 ripe **avocados**, mashed</li>
+                            <li>1/2 small **red onion**, finely chopped</li>
+                            <li>1-2 jalapeños, finely chopped (optional)</li>
+                            <li>1/4 cup chopped **cilantro**</li>
+                            <li>2 tbsp **lime juice**</li>
+                            <li>1/2 tsp salt, plus more to taste</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Mash:** Place mashed avocados in a medium bowl.</li>
+                            <li>**Combine:** Add chopped red onion, jalapeño (if using), cilantro, lime juice, and salt. Stir gently to combine, leaving the guacamole slightly chunky.</li>
+                            <li>**Taste:** Taste and adjust salt and lime juice as necessary.</li>
+                            <li>**Serve:** Serve immediately with tortilla chips. (To store, press plastic wrap directly onto the surface of the guacamole to prevent browning.)</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="minestrone" class="recipe-detail" data-category="Lunch" data-diet="Vegetarian">
+                <h1>Minestrone Soup (45 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1671377377502-37bf7369f92d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWluZXN0cm9uZSUyMHNvdXB8ZW58MHx8MHx8fDA%3D" alt="A large bowl of hearty Italian minestrone soup with pasta and vegetables."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 tbsp olive oil</li>
+                            <li>1 **onion**, 2 **carrots**, 2 **celery** stalks, chopped</li>
+                            <li>4 cloves **garlic**, minced</li>
+                            <li>1 can (14.5 oz) diced **tomatoes**, 1 can (15 oz) white **beans**</li>
+                            <li>6 cups vegetable **broth**</li>
+                            <li>1 cup small **pasta** (e.g., ditalini)</li>
+                            <li>1 cup chopped zucchini or **spinach**</li>
+                            <li>1/2 tsp dried basil, salt, pepper</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Sauté:** Heat oil in a large pot. Add onion, carrots, and celery; cook until soft (8-10 minutes). Add garlic and basil; cook for 1 minute.</li>
+                            <li>**Simmer:** Stir in diced tomatoes, white beans, and vegetable broth. Bring to a boil, then reduce heat and simmer for 15 minutes.</li>
+                            <li>**Add Pasta:** Add the small pasta and cook according to package directions until al dente.</li>
+                            <li>**Add Greens:** Stir in zucchini or spinach during the last 5 minutes of cooking. Season with salt and pepper. Serve with Parmesan cheese.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="grilled-cheese" class="recipe-detail" data-category="Lunch" data-diet="Vegetarian">
+                <h1>Grilled Cheese & Tomato (15 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/1006594092/photo/toast-with-tomato-and-mozzarella-toasted-bread.webp?a=1&b=1&s=612x612&w=0&k=20&c=b97-mVD7cE037TS16i-6fzVkZUxJxE2M0M9JUZ0Mtpk=" alt="A grilled cheese sandwich sliced diagonally with a bowl of tomato soup."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 slices sourdough or white **bread**</li>
+                            <li>2 tbsp **butter** or mayonnaise, softened</li>
+                            <li>2 slices **cheddar cheese** (or cheese of choice)</li>
+                            <li>2-3 thin slices of **tomato** (optional)</li>
+                            <li>Pinch of salt and pepper</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Butter Bread:** Spread butter or mayonnaise evenly on one side of each bread slice.</li>
+                            <li>**Assemble:** Place one slice of bread (butter-side down) in a non-stick skillet over medium heat. Top with cheese and tomato slices. Cover with the second slice of bread (butter-side up).</li>
+                            <li>**Grill:** Cook for 3-5 minutes until the bottom is golden brown. Flip the sandwich and cook for another 3-5 minutes until the second side is golden and the cheese is melted and gooey.</li>
+                            <li>**Serve:** Slice diagonally and serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="focaccia" class="recipe-detail" data-category="Baking" data-diet="Vegetarian">
+                <h1>Garlic Herb Focaccia (2 Hours)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/1253615975/photo/fresh-homemade-focaccia-with-salt-and-rosemary.jpg?s=612x612&w=0&k=20&c=4cpJytW8YuRe9oeRi6hKOemduxrAC18sn7uYTDaklPg=" alt="A flat loaf of focaccia bread topped with rosemary and olive oil."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 1/2 cups warm water ($105^{\circ} \text{F}$ to $115^{\circ} \text{F}$)</li>
+                            <li>1 packet (2 1/4 tsp) active dry **yeast**</li>
+                            <li>4 cups all-purpose **flour**</li>
+                            <li>1 tsp salt</li>
+                            <li>1/4 cup **olive oil**, plus more for pan and topping</li>
+                            <li>2 cloves **garlic**, minced, 1 tbsp fresh **rosemary**</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Activate:** Combine water, yeast, and a pinch of flour in a bowl; let sit for 10 minutes.</li>
+                            <li>**Mix Dough:** Add flour, salt, and 1/4 cup olive oil. Mix until a shaggy dough forms. Knead for 5 minutes.</li>
+                            <li>**First Rise:** Place in an oiled bowl, cover, and let rise for 1 hour.</li>
+                            <li>**Shape & Second Rise:** Press dough into a $9 \times 13$ pan coated with olive oil. Use your fingertips to poke deep dimples all over the dough. Let rise for 30 minutes.</li>
+                            <li>**Bake:** Drizzle with more olive oil. Sprinkle with minced garlic and rosemary. Bake at $400^{\circ} \text{F}$ for 20-25 minutes until golden brown.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+            <hr>
+
+            <div id="benedict" class="recipe-detail" data-category="Brunch" data-diet="Non-Vegetarian">
+                <h1>Poached Egg Benedict (30 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1663854478771-03d8106b88a3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cG9hY2hlZCUyMGVnZyUyMGJlbmVkZWN0fGVufDB8fDB8fHww" alt="A plate of Eggs Benedict with hollandaise sauce."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>2 English muffins, split and toasted</li>
+                            <li>4 slices Canadian bacon or **ham**, seared</li>
+                            <li>4 large **eggs**, 1 Tbsp white vinegar (for poaching)</li>
+                            <li>**For Hollandaise:** 3 **egg yolks**, 1/2 cup melted **butter**, 1 Tbsp **lemon** juice, salt/cayenne</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Make Hollandaise:** Whisk egg yolks and lemon juice over a simmering pot of water. Slowly drizzle in melted butter while whisking constantly until sauce emulsifies. Season.</li>
+                            <li>**Poach Eggs:** Bring water and vinegar to a simmer. Crack eggs gently into the water. Poach for 3-4 minutes until whites are set.</li>
+                            <li>**Assemble:** Place seared meat on each muffin half. Top with a drained poached egg.</li>
+                            <li>**Serve:** Generously spoon hollandaise sauce over the top.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+            
+            <hr>
+            
+            <div id="asparagus" class="recipe-detail" data-category="Side" data-diet="Vegetarian">
+                <h1>Oven-Roasted Asparagus (18 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://plus.unsplash.com/premium_photo-1726848077276-aa6e80bcb826?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE3fHxsZW1vbiUyMGhlcmIlMjB3aXRoJTIwc2FsbW9ufGVufDB8fDB8fHww" alt="Tender oven-roasted asparagus spears on a baking sheet."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 bunch **asparagus**, woody ends trimmed</li>
+                            <li>2 tbsp **olive oil**</li>
+                            <li>1/2 tsp salt, 1/4 tsp black pepper</li>
+                            <li>1 clove **garlic**, minced (optional)</li>
+                            <li>**Lemon** wedges (for serving)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Preheat:** Preheat oven to $400^{\circ} \text{F}$.</li>
+                            <li>**Toss:** On a baking sheet, toss the asparagus with olive oil, salt, pepper, and garlic (if using). Ensure they are in a single layer.</li>
+                            <li>**Roast:** Roast for 10-15 minutes, depending on the thickness of the spears, until tender-crisp.</li>
+                            <li>**Serve:** Squeeze fresh lemon juice over the asparagus before serving.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+            
+            <hr>
+            
+            <div id="cheesecake" class="recipe-detail" data-category="Dessert" data-diet="Vegetarian">
+                <h1>Classic Cheesecake (2 Hours 30 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://media.istockphoto.com/id/947324046/photo/homemade-classical-new-york-cheesecake-and-coffee-on-wooden-table.webp?a=1&b=1&s=612x612&w=0&k=20&c=wcKzmFr00_KlHdg92_snZg6Rcx4dOKiiPIS4HXQ4JlQ=" alt="A slice of classic cheesecake."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 1/2 cups graham cracker crumbs</li>
+                            <li>1/4 cup melted butter</li>
+                            <li>4 blocks (8 oz each) full-fat **cream cheese**, softened</li>
+                            <li>1 1/2 cups **sugar**</li>
+                            <li>1 cup sour **cream**</li>
+                            <li>1 tsp **vanilla extract**</li>
+                            <li>4 large eggs</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Crust:** Combine graham cracker crumbs and melted butter. Press into the bottom of a 9-inch springform pan. Chill.</li>
+                            <li>**Filling:** Beat cream cheese, sugar, sour cream, and vanilla until smooth. Beat in eggs one at a time.</li>
+                            <li>**Bake:** Pour filling over the crust. Bake at $325^{\circ} \text{F}$ for 60-75 minutes (center should still be slightly jiggly).</li>
+                            <li>**Cool:** Turn off the oven and let the cheesecake cool inside with the door propped open for 1 hour. Chill in the refrigerator for at least 6 hours before serving.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+            
+            <hr>
+
+            <div id="smoothie" class="recipe-detail" data-category="Breakfast" data-diet="Vegetarian">
+                <h1>Green Protein Smoothie (5 Minutes)</h1>
+                <div class="recipe-hero"><img src="https://images.unsplash.com/photo-1722663160036-b584469b3577?q=80&w=726&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A vibrant green smoothie in a glass."></div>
+                <div class="recipe-content">
+                    <div class="ingredients-card">
+                        <h2>📜 Ingredients</h2>
+                        <ul>
+                            <li>1 cup unsweetened **almond milk** (or dairy milk)</li>
+                            <li>1 large handful of fresh **spinach**</li>
+                            <li>1/2 frozen **banana**</li>
+                            <li>1/2 cup frozen mixed **berries**</li>
+                            <li>1 scoop vanilla **protein powder**</li>
+                            <li>1 tbsp chia seeds (optional)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h2>🔪 Preparation Method</h2>
+                        <ol>
+                            <li>**Blend:** Add all ingredients to a high-speed blender in the following order: milk, spinach, banana, berries, and protein powder.</li>
+                            <li>**Process:** Blend until completely smooth. Add a splash more milk if the mixture is too thick.</li>
+                            <li>**Serve:** Pour into a glass and serve immediately.</li>
+                        </ol>
+                    </div>
+                </div>
+                <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+            </div>
+
+
+            <hr>
+
+<div id="chicken-salna" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+    <h1>Parotta with Chicken Salna (Thin Gravy) (55 Minutes)</h1>
+    <div class="recipe-hero">
+        <img src="https://media.istockphoto.com/id/2160217259/photo/td-parota-app.jpg?s=612x612&w=0&k=20&c=9aB_6nYSkfLY_G-qytlVWgbLM2zE9FlolaENr7Nhqeo=" alt="A bowl of Chicken Salna (thin gravy) with Parotta.">
+    </div>
+
+    <div class="recipe-content">
+        <div class="ingredients-card">
+            <h2>📜 Ingredients</h2>
+            <ul>
+                <li>1 lb boneless **chicken**, cut into small pieces</li>
+                <li>2 large **onions**, thinly sliced</li>
+                <li>2 medium **tomatoes**, finely chopped</li>
+                <li>2 tbsp oil or ghee</li>
+                <li>1 tsp mustard seeds, 1 sprig curry leaves</li>
+                <li>**Masala Paste (Grind):** 1/2 cup grated fresh **coconut**, 1 tbsp **fennel seeds**, 1 tsp **cumin seeds**, 4 green chilies, 1-inch piece **ginger**, 5 cloves **garlic**, 1 tbsp cashews (optional).</li>
+                <li>1 tsp turmeric powder, 2 tsp coriander powder, 1 tsp red chili powder</li>
+                <li>1 cup water or chicken broth</li>
+                <li>Salt to taste</li>
+                <li>Fresh **Parotta** (for serving)</li>
+            </ul>
+        </div>
+
+        <div class="method-card">
+            <h2>🔪 Preparation Method</h2>
+            <ol>
+                <li>**Make Paste:** Grind all ingredients listed under "Masala Paste" with a little water until very smooth. Set aside.</li>
+                <li>**Sauté Aromatics:** Heat oil/ghee in a large pot. Add mustard seeds and curry leaves. Once they splutter, add sliced onions and sauté until light golden.</li>
+                <li>**Cook Base:** Add chopped tomatoes and cook until soft and mushy. Stir in turmeric, coriander, and chili powder. Cook for 1 minute.</li>
+                <li>**Add Chicken:** Add chicken pieces and salt. Cook on medium heat for 5-7 minutes until the chicken turns white.</li>
+                <li>**Add Coconut Paste:** Pour in the ground masala paste and 1 cup of water/broth. Stir well to combine.</li>
+                <li>**Simmer:** Bring the mixture to a boil, then reduce heat to low. Cover and simmer for 15-20 minutes, or until the chicken is tender and the oil starts separating from the gravy. The gravy should be thin and watery (Salna consistency).</li>
+                <li>**Serve:** Serve the hot Chicken Salna generously over warm, flaky Parotta bread.</li>
+            </ol>
+        </div>
+    </div>
+    <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+</div>
+
+<hr>
+
+<div id="chicken-biriyani" class="recipe-detail" data-category="Dinner" data-diet="Non-Vegetarian">
+    <h1>Aromatic Chicken Biriyani (75 Minutes)</h1>
+    <div class="recipe-hero">
+        <img src="https://media.istockphoto.com/id/1305451864/photo/biryani.webp?a=1&b=1&s=612x612&w=0&k=20&c=g7HgBCyysc-9lryBAFQIXO4-xEvAw9BRe0a_WideQsc=" alt="A pot of aromatic Chicken Biryani.">
+    </div>
+
+    <div class="recipe-content">
+        <div class="ingredients-card">
+            <h2>📜 Ingredients</h2>
+            <ul>
+                <li>1 lb boneless **chicken**, cut into pieces</li>
+                <li>2 cups Basmati **rice**, washed and soaked</li>
+                <li>1/2 cup plain **yogurt**</li>
+                <li>2 large **onions**, thinly sliced</li>
+                <li>2 tbsp ginger-garlic paste</li>
+                <li>1 tsp turmeric, 1 tbsp red chili powder</li>
+                <li>2 tbsp **Garam Masala** (Biriyani Masala)</li>
+                <li>1/2 cup chopped fresh **mint** and **coriander** leaves</li>
+                <li>2 medium **tomatoes**, chopped</li>
+                <li>2 tbsp ghee or oil</li>
+                <li>Whole spices (2 bay leaves, 4 cardamom pods, 4 cloves, 1-inch cinnamon stick)</li>
+                <li>Salt to taste</li>
+            </ul>
+        </div>
+
+        <div class="method-card">
+            <h2>🔪 Preparation Method</h2>
+            <ol>
+                <li>**Marinate:** Mix chicken with yogurt, ginger-garlic paste, turmeric, chili powder, and half the garam masala. Marinate for at least 30 minutes.</li>
+                <li>**Fry Onions:** Heat oil/ghee and fry the sliced onions until golden brown and crispy (takes about 15 mins). Remove half for layering, leaving the rest in the pot.</li>
+                <li>**Cook Curry Base:** Add tomatoes to the remaining onions and cook until softened. Add marinated chicken, remaining garam masala, mint, and coriander. Cook for 15-20 minutes until chicken is half-cooked.</li>
+                <li>**Par-Cook Rice:** Boil 4 cups of water with salt and whole spices. Add soaked rice and cook until it is 70% done (about 5-7 minutes). Drain immediately.</li>
+                <li>**Layer (Dum Cooking):** In the pot containing the chicken base, spread half of the par-cooked rice. Top with the reserved fried onions. Layer the remaining rice on top.</li>
+                <li>**Steam (Dum):** Sprinkle a few drops of milk mixed with saffron (optional) and 1 tbsp ghee over the top layer of rice. Cover the pot tightly (e.g., with foil and a lid) and cook on very low heat for 20-25 minutes.</li>
+                <li>**Serve:** Gently mix before serving to combine the rice and chicken. Serve hot with raita.</li>
+            </ol>
+        </div>
+    </div>
+    <a href="#recipe-grid-section" class="back-to-top">⬆️ Back to Recipe List</a>
+</div>
+
+<hr>
+
+
+        </section>
+        
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2025 The Recipe Book. Start Cooking! | Contact: info@recipebook.com</p>
+    </footer>
+    
+    <script>
+        function filterRecipes() {
+            const searchQuery = document.getElementById('recipe-search').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            const dietFilter = document.getElementById('diet-filter').value;
+            const recipeCards = document.querySelectorAll('.recipe-card');
+
+            recipeCards.forEach(card => {
+                const title = card.querySelector('.card-info h2').textContent.toLowerCase();
+                const cardCategory = card.getAttribute('data-category');
+                const cardDiet = card.getAttribute('data-diet');
+                const ingredients = card.getAttribute('data-ingredients').toLowerCase();
+
+                // 1. Check Search Query (Title or Ingredients)
+                const passesSearch = (title.includes(searchQuery) || ingredients.includes(searchQuery));
+                
+                // 2. Check Category Filter
+                const passesCategory = (categoryFilter === 'all' || cardCategory === categoryFilter);
+                
+                // 3. Check Diet Filter
+                const passesDiet = (dietFilter === 'all' || cardDiet === dietFilter);
+                
+                if (passesSearch && passesCategory && passesDiet) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initial setup to run filters if needed on load (e.g., if query string present)
+        window.onload = filterRecipes;
+
+    </script>
+</body>
+</html>
