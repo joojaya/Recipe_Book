@@ -1,0 +1,66 @@
+Developed an interactive Recipe Book Web Application using HTML, CSS, and JavaScript.
+Built a clean, minimalist, and mobile-friendly UI layout optimized for user experience.
+Designed a structured JSON dataset to store recipe information, including images, ingredients, 
+and step-by-step instructions.Implemented dynamic rendering of recipe cards using JavaScript
+DOM manipulation.Utilized the fetch() API to load and display recipe data efficiently.
+Created reusable UI card components for consistent styling and easy scaling.
+Engineered a recipe detail modal/page for seamless navigation between recipes.
+Added search and filter functionality to help users quickly find recipes based on keywords.
+Enhanced performance with lightweight JavaScript logic and optimized asset loading.
+Applied CSS Flexbox and Grid layouts for responsive design across all screen sizes.
+Used media queries to ensure full compatibility with mobile, tablet, and desktop devices.
+Integrated hover effects and transitions for visually appealing user interactions.Designed a global
+ color theme and typography system for a professional look and feel.
+🎯 Use Cases
+
+Beginners practicing frontend development
+
+Digital cookbook for personal use
+
+Students learning JSON & DOM manipulation
+
+Showcasing UI skills in portfolios
+
+How the dataset was collected
+
+Recipes manually curated from trusted cooking websites
+(e.g., AllRecipes, Hebbar’s Kitchen, Food Network, YourStory Kitchen)
+
+Converted into a clean JSON format
+
+Ensured consistent formatting for easy JS parsing
+
+Sample JSON Structure
+{
+  "name": "Paneer Butter Masala",
+  "image": "images/paneer.jpg",
+  "ingredients": [
+    "200g Paneer",
+    "2 Tomatoes",
+    "1 Onion",
+    "Spices",
+    "Butter"
+  ],
+  "steps": [
+    "Blend tomatoes and onions.",
+    "Fry spices.",
+    "Add paneer cubes.",
+    "Cook for 10 minutes."
+  ]
+}
+
+🔍 How the App Works
+
+The page loads the recipes.json file using JavaScript fetch().
+
+Data is converted into recipe cards dynamically.
+
+When the user clicks a recipe, a details page shows:
+
+Full ingredients
+
+Step-by-step cooking process
+
+Image
+
+The UI is fully responsive for mobile and desktop.
